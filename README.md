@@ -78,14 +78,21 @@ npm run preview
 3. Build Command：`npm run build`，Output Directory：`dist`
 4. 一键部署完成
 
-### 方式 2：GitHub Pages
+### 方式 2：GitHub Pages（仓库内已配置好）
 
-```bash
-npm run build
-# 把 dist/ 的内容推送到 gh-pages 分支即可
+仓库里已经带了 `.github/workflows/deploy-pages.yml`，**合并到 `main` 之后会自动构建并发布**，你只需要在仓库里启用一次 Pages：
+
+1. 打开仓库 → **Settings → Pages**
+2. **Build and deployment → Source** 选择 **"GitHub Actions"**（不是默认的 "Deploy from a branch"）
+3. 保存即可
+
+第一次合并到 `main` 后，到 **Actions** 标签页看 "Deploy to GitHub Pages" 这个 workflow 跑完，站点就上线了。默认地址：
+
+```
+https://<你的 GitHub 用户名>.github.io/cursor-101/
 ```
 
-因为应用使用 `HashRouter` + 相对路径 `base: "./"`，所以无论部署在根路径还是子路径（如 `https://yourname.github.io/cursor-101/`）都能正常工作。
+因为应用使用 `HashRouter` + 相对路径 `base: "./"`，所以无论部署在根路径还是子路径都能正常工作。
 
 ### 方式 3：任意静态托管
 
