@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background:
+      radial-gradient(1200px 600px at 10% -10%, rgba(52, 112, 244, 0.18), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(61, 220, 151, 0.12), transparent 60%),
+      #0b0d10;
+    font-feature-settings: "ss01", "cv01";
+  }
+  ::selection {
+    background: rgba(52, 112, 244, 0.35);
+    color: #fff;
+  }
+  /* 滚动条 */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262b34;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #343a45;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-bg-border bg-bg-surface/70 backdrop-blur-sm shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:border-brand-500/60 hover:shadow-glow hover:-translate-y-0.5;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand-500 text-white hover:bg-brand-400 active:bg-brand-600 shadow-glow;
+  }
+  .btn-secondary {
+    @apply btn bg-bg-elevated text-slate-200 border border-bg-border hover:border-brand-500/60 hover:text-white;
+  }
+  .btn-ghost {
+    @apply btn text-slate-300 hover:bg-bg-elevated hover:text-white;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full bg-bg-elevated border border-bg-border px-2.5 py-1 text-xs text-slate-300;
+  }
+  .kbd {
+    @apply inline-flex items-center justify-center min-w-[1.75rem] h-7 px-2 rounded-md
+      bg-gradient-to-b from-bg-elevated to-bg-surface border border-bg-border
+      text-xs font-mono text-slate-200 shadow-sm;
+  }
+  .prose-cn {
+    @apply text-slate-300 leading-7;
+  }
+  .prose-cn h2 {
+    @apply text-xl font-semibold text-white mt-8 mb-3;
+  }
+  .prose-cn h3 {
+    @apply text-base font-semibold text-white mt-6 mb-2;
+  }
+  .prose-cn p {
+    @apply my-3;
+  }
+  .prose-cn ul {
+    @apply list-disc pl-6 my-3 space-y-1.5 marker:text-brand-400;
+  }
+  .prose-cn ol {
+    @apply list-decimal pl-6 my-3 space-y-1.5 marker:text-brand-400;
+  }
+  .prose-cn code {
+    @apply rounded bg-bg-elevated border border-bg-border px-1.5 py-0.5 text-[0.85em] font-mono text-accent-400;
+  }
+  .prose-cn strong {
+    @apply text-white;
+  }
+  .prose-cn a {
+    @apply text-brand-300 underline-offset-4 hover:underline;
+  }
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #1a1e25 0%,
+      #232831 50%,
+      #1a1e25 100%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded;
+  }
+}
